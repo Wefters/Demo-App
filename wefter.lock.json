@@ -1,65 +1,65 @@
 {
   "plugins": {
     "app": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-dfa721018a1cf39aaad8cf40b96a8780e9b37100accf4b6e74edcbf144866464"
+      "resolved": "1.0.0",
+      "integrity": "sha256-83f4b6272f4b027f84bbaa3d59305866053573864fd7c517eda12dc91f8f790c"
     },
     "biometric": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-4b0c57e76597cd9e281e2b59315b2bcebfae184d2cabae7e83332296e306d090"
+      "resolved": "1.0.0",
+      "integrity": "sha256-571e2982f8f3677be2206cc5437549308ec99de0e95a574ff914f35dd1f2780b"
     },
     "browser": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-86e655fef7f5ac691e58d197aadb955cac7fdc5a7d500738a8988a1dd7a47dce"
+      "resolved": "1.0.0",
+      "integrity": "sha256-80fd72a4ef798e6fbe093333252789d0fd6ca6164bca7212cdd40c70c59b08f4"
     },
     "flash-light": {
-      "resolved": "0.0.3",
-      "integrity": "sha256-0ae9c28716837f8be1aa8aa7eab6b149884dc28b932a869182a1775318def233"
+      "resolved": "1.0.0",
+      "integrity": "sha256-065868f80e17c3c9034ca42df681e984ca8687c8eb19874369236cd6e9e7ae71"
     },
     "scanner": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-e2078043eccef3a419fb9dde0c967eb138164bb29c2fdcaa9b875ec8f9cdbf14"
+      "resolved": "1.0.0",
+      "integrity": "sha256-63788e8d80338118f7897165eb1098e3473a41934aa7884562598d9e74c01c43"
     },
     "secure-storage": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-7f0df79f0bd7104bea7133b99d3f880e338b95eb96a22fb20e1b517b328a0619"
+      "resolved": "1.0.0",
+      "integrity": "sha256-f445e5e0d13e66554c4c042074ad95e4592a47d79be42dc98b10243570d20652"
     },
     "storage": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-e375d3c064a7fb1669930ed9653a319b06e18aaccf59910b0e267b693ad7e87f"
+      "resolved": "1.0.0",
+      "integrity": "sha256-b8cb48d75c5642cd64b13792e53c2c3081284f6396be3f7505194fdb6cbea8aa"
     },
     "haptics": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-027497e24032e7813a27d18e94c992d22e1909af97bef4ed392877056a095921"
+      "resolved": "1.0.0",
+      "integrity": "sha256-aa557fcfb77371fccec15d2981930ae87ad810a684394c6a4c7ddcc6c146d13d"
     },
     "dialog": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-6bedd8ff22915abc031d562215c05a4f34871d2bd4227f6c632fb4338b15464d"
+      "resolved": "1.0.0",
+      "integrity": "sha256-c97fbdc9de7a11a43a22c8541801432ee136e865c250d99b9c74da329b6c61b9"
     },
     "network": {
-      "resolved": "0.0.2",
-      "integrity": "sha256-d6e0630e0f0e16d51f00baa3b8df63887a470bec0e0a167bc6668a5c661397c9"
+      "resolved": "1.0.0",
+      "integrity": "sha256-706fe8aa02e2caa6cd7f1b26f9951cf5b2a2e69bf9f03db03aeec2fa219d1514"
     },
     "clipboard": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-c5de47882ce015e64fac20cd383b309066672b0f8769b2b6832fc5040503fe44"
+      "resolved": "1.0.0",
+      "integrity": "sha256-88afccd378ad973d0cac91fbeab754a4cac9f4e5685cbc774120d21d65ff4a70"
     },
     "device": {
-      "resolved": "0.0.2",
-      "integrity": "sha256-a19e27f5c666966a9e3e78044e55b5a1a76c07e3ae462e4d0ae036ff1334f6ec"
+      "resolved": "1.0.0",
+      "integrity": "sha256-328068f1f3400c8f2f0af0bc05ffa8fe033c94dc3e5880137d27b3fb3d8541c7"
     },
     "screen": {
-      "resolved": "0.0.2",
-      "integrity": "sha256-4327d8091795a0a17fbfb3a75fb6b739031761d9896d0e4c093d45ae69a84e38"
+      "resolved": "1.0.0",
+      "integrity": "sha256-1c0030716be05e56edd751ea0f4069ff56e18e7e48a4fc62e20e8fe48668d1c7"
     },
     "share": {
-      "resolved": "0.0.2",
-      "integrity": "sha256-7194f5119b326fb74150f5ad450038909c5a8f7d7ea2f3a8c5689bd16880dd5f"
+      "resolved": "1.0.0",
+      "integrity": "sha256-3a8ca3a6a81866a381945f8e992b07077e8887a2791a10e688d4d34017e1559c"
     },
     "error-test": {
-      "resolved": "0.0.1",
-      "integrity": "sha256-a9a986b40649b640f98448708cb6724e3020b671eab0693e9dd25a18e79897a7"
+      "resolved": "1.0.0",
+      "integrity": "sha256-70395c56739d39b5adde18ddb075c8a94620352febb5c67db5f007b8b69e6d6f"
     }
   },
-  "syncedAt": "2026-11-28T08:47:37.975Z"
+  "syncedAt": "2026-12-06T04:15:15.716Z"
 }
