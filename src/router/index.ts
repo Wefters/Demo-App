@@ -122,6 +122,12 @@ const router = createRouter({
           meta: { title: 'Share' },
         },
         {
+          path: 'error-test',
+          name: 'error-test',
+          component: () => import('@/views/ErrorTest.vue'),
+          meta: { title: 'Error Test' },
+        },
+        {
           path: 'test-lab',
           name: 'test-lab',
           component: () => import('@/views/TestLab.vue'),

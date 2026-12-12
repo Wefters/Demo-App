@@ -66,34 +66,13 @@
 
 import { useApp } from '@/stores/Core/app'
 import { FRAMEWORK_VERSION } from '@/core/config'
+import { homePage, pages } from '@/core/pages'
 import Icons from '@/components/common/Icons.vue'
 
 const app = useApp()
 
-/** One entry per page: label, Lucide icon name and route. */
-const navItems = [
-  { name: 'Home', icon: 'House', route: '/' },
-  { name: 'Web APIs', icon: 'Layers', route: '/web-apis' },
-  { name: 'Platform', icon: 'Cpu', route: '/platform' },
-  { name: 'Embedded sites', icon: 'AppWindowMac', route: '/embedded' },
-  { name: 'App', icon: 'AppWindow', route: '/app' },
-  { name: 'Scanner', icon: 'ScanLine', route: '/scanner' },
-  { name: 'Biometric', icon: 'Fingerprint', route: '/biometric' },
-  { name: 'Browser', icon: 'Globe', route: '/browser' },
-  { name: 'Clipboard', icon: 'Copy', route: '/clipboard' },
-  { name: 'Device', icon: 'Smartphone', route: '/device' },
-  { name: 'Dialog', icon: 'MessageSquare', route: '/dialog' },
-  { name: 'FlashLight', icon: 'Flashlight', route: '/flashlight' },
-  { name: 'Haptics', icon: 'Vibrate', route: '/haptics' },
-  { name: 'Network', icon: 'Wifi', route: '/network' },
-  { name: 'Screen', icon: 'Monitor', route: '/screen' },
-  { name: 'Secure Storage', icon: 'ShieldCheck', route: '/secure-storage' },
-  { name: 'Storage', icon: 'Database', route: '/storage' },
-  { name: 'Share', icon: 'Share2', route: '/share' },
-  { name: 'Test Lab', icon: 'FlaskConical', route: '/test-lab' },
-  { name: 'Backend API', icon: 'Server', route: '/backend' },
-  { name: 'Dev Tools', icon: 'Wrench', route: '/dev-tools' },
-]
+/** Home, then every page Home lists. */
+const navItems = [homePage, ...pages]
 </script>
 
 <style scoped>
