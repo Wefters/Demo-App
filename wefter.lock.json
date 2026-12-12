@@ -13,8 +13,8 @@
       "integrity": "sha256-80fd72a4ef798e6fbe093333252789d0fd6ca6164bca7212cdd40c70c59b08f4"
     },
     "flash-light": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-065868f80e17c3c9034ca42df681e984ca8687c8eb19874369236cd6e9e7ae71"
+      "resolved": "1.0.1",
+      "integrity": "sha256-ea5f15349b35a51d0718c1dad92a2cf01503e064aa8f512efba1522aac13f7aa"
     },
     "scanner": {
       "resolved": "1.0.0",
@@ -29,8 +29,8 @@
       "integrity": "sha256-b8cb48d75c5642cd64b13792e53c2c3081284f6396be3f7505194fdb6cbea8aa"
     },
     "haptics": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-aa557fcfb77371fccec15d2981930ae87ad810a684394c6a4c7ddcc6c146d13d"
+      "resolved": "1.0.1",
+      "integrity": "sha256-2572cf0a7af8b2cc804851d717af66e2bf50d442847899923e42ebcd71ee8137"
     },
     "dialog": {
       "resolved": "1.0.0",
@@ -61,5 +61,5 @@
       "integrity": "sha256-70395c56739d39b5adde18ddb075c8a94620352febb5c67db5f007b8b69e6d6f"
     }
   },
-  "syncedAt": "2026-12-06T04:15:15.716Z"
+  "syncedAt": "2026-12-12T09:29:51.501Z"
 }

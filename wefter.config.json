@@ -77,5 +77,10 @@
         "app.name": "वेफ्टर डेमो"
       }
     }
+  },
+  "signing": {
+    "ios": {
+      "teamId": "ZRGR8GKBXD"
+    }
   }
 }

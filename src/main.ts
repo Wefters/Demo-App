@@ -10,6 +10,7 @@ import router from './router'
 import { installDeepLinkRouting } from './core/deep-links'
 import { installTapToDismissKeyboard } from './core/keyboard'
 import { hideSplashWhenReady } from './core/splash'
+import { getSafeArea, onSafeAreaChange, type SafeArea } from '@wefterjs/core'
 
 const app = createApp(App)
 
@@ -31,6 +32,19 @@ app.use(createPinia())
 app.use(router)
 installDeepLinkRouting(router)
 installTapToDismissKeyboard()
+
+/**
+ * Puts the native safe area (notch, status bar, home indicator) into `--wefter-safe-area-*` on <body>,
+ * where Wefter's own script can't reset it, and keeps it current on rotation.
+ */
+function applySafeArea(area: SafeArea) {
+  for (const side of ['top', 'right', 'bottom', 'left'] as const) {
+    document.body.style.setProperty(`--wefter-safe-area-${side}`, `${area[side]}px`)
+  }
+}
+getSafeArea().then(applySafeArea).catch((e) => console.error('[safe area]', e))
+onSafeAreaChange(applySafeArea)
+
 
 app.mount('#app')
 hideSplashWhenReady(router)
