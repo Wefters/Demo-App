@@ -122,6 +122,12 @@ const router = createRouter({
           meta: { title: 'Share' },
         },
         {
+          path: 'test-lab',
+          name: 'test-lab',
+          component: () => import('@/views/TestLab.vue'),
+          meta: { title: 'Test Lab' },
+        },
+        {
           path: 'backend',
           name: 'backend',
           component: () => import('@/views/Backend.vue'),

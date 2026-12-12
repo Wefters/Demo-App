@@ -1,0 +1,15 @@
+{
+  "name": "@wefterjs/test-lab",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Device test plugin for Wefter's community plugin features (components, resources, binaries, hooks, background tasks). Used by Demo-App's Test Lab page. Never published.",
+  "keywords": ["wefter-plugin"],
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": ["src", "plugin.json", "android", "ios", "resources", "binaries"],
+  "peerDependencies": {
+    "@wefterjs/core": "^1.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,79 @@
+{
+  "name": "test-lab",
+  "manifestVersion": 5,
+  "wefter": ">=1.1.0-0 <2",
+  "platforms": ["android", "ios"],
+  "permissions": {
+    "android": [
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.RECEIVE_BOOT_COMPLETED"
+    ],
+    "ios": {}
+  },
+  "nativeDependencies": {
+    "android": {
+      "gradle": [
+        { "platform": "com.squareup.okhttp3:okhttp-bom:4.12.0" },
+        "com.squareup.okhttp3:okhttp"
+      ],
+      "aars": [
+        {
+          "path": "binaries/test-lab-native.aar",
+          "sha256": "42cb2e291b7c22db954439b47f828324cec1ad35909b0906cf6ad80bda506852"
+        }
+      ],
+      "repositories": [{ "url": "https://jitpack.io" }]
+    }
+  },
+  "android": {
+    "manifestEntries": [
+      {
+        "type": "service",
+        "name": ".TestLabService",
+        "foregroundServiceType": "dataSync"
+      },
+      {
+        "type": "receiver",
+        "name": ".TestLabBootReceiver",
+        "exported": true,
+        "intentFilters": [{ "action": "android.intent.action.BOOT_COMPLETED" }]
+      },
+      {
+        "type": "provider",
+        "name": ".TestLabProvider",
+        "authorities": "${applicationId}.testlab",
+        "metaData": [{ "name": "dev.wefter.testlab.PROVIDER_NOTE", "value": "declared-in-plugin-json" }]
+      }
+    ],
+    "metaData": [{ "name": "dev.wefter.testlab.API_KEY", "value": "${testLabApiKey}" }],
+    "queries": { "packages": ["com.android.chrome"] }
+  },
+  "ios": {
+    "infoPlist": {
+      "TestLabValue": "declared-in-plugin-json",
+      "LSApplicationQueriesSchemes": ["googlechrome"],
+      "UIBackgroundModes": ["fetch"]
+    },
+    "backgroundTasks": ["dev.wefter.testlab.refresh"]
+  },
+  "methods": [
+    "checkPermissions",
+    "requestPermissions",
+    "getHookLog",
+    "clearHookLog",
+    "setThrowOnNextLaunch",
+    "readDeclaredValues",
+    "canSeeOtherApp",
+    "getIcon",
+    "playChime",
+    "startService",
+    "shareFile",
+    "okHttpVersion",
+    "callAar",
+    "scheduleBackgroundTask",
+    "startBackgroundDownload"
+  ],
+  "events": []
+}

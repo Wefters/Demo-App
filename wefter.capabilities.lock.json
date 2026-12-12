@@ -1,0 +1,60 @@
+{
+  "plugins": {
+    "app": [],
+    "biometric": [
+      "Android permission: android.permission.USE_BIOMETRIC",
+      "iOS permission: NSFaceIDUsageDescription"
+    ],
+    "browser": [
+      "Android activity: .BrowserAuthActivity (exported)"
+    ],
+    "clipboard": [],
+    "device": [],
+    "dialog": [],
+    "error-test": [],
+    "flash-light": [],
+    "haptics": [
+      "Android permission: android.permission.VIBRATE"
+    ],
+    "network": [
+      "Android permission: android.permission.ACCESS_NETWORK_STATE"
+    ],
+    "scanner": [
+      "Android permission: android.permission.CAMERA",
+      "Android permission: android.permission.VIBRATE",
+      "iOS permission: NSCameraUsageDescription"
+    ],
+    "screen": [
+      "Android permission: android.permission.WAKE_LOCK"
+    ],
+    "secure-storage": [],
+    "share": [],
+    "storage": [],
+    "test-lab": [
+      "Android app hook: onApplicationCreate",
+      "Android app hook: onConfigurationChanged",
+      "Android app hook: onTrimMemory",
+      "Android permission: android.permission.FOREGROUND_SERVICE",
+      "Android permission: android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+      "Android permission: android.permission.POST_NOTIFICATIONS",
+      "Android permission: android.permission.RECEIVE_BOOT_COMPLETED",
+      "Android provider: .TestLabProvider",
+      "Android receiver: .TestLabBootReceiver (exported)",
+      "Android sees app: com.android.chrome",
+      "Android service: .TestLabService",
+      "Maven repository: https://jitpack.io",
+      "Prebuilt library: binaries/test-lab-native.aar",
+      "iOS Info.plist key: LSApplicationQueriesSchemes",
+      "iOS Info.plist key: TestLabValue",
+      "iOS app hook: appDidFinishLaunching",
+      "iOS app hook: handleEventsForBackgroundURLSession",
+      "iOS app hook: performBackgroundTask",
+      "iOS background mode: fetch",
+      "iOS background task: dev.wefter.testlab.refresh"
+    ],
+    "test-lab-order": [
+      "Android app hook: onApplicationCreate",
+      "iOS app hook: appDidFinishLaunching"
+    ]
+  }
+}

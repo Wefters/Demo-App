@@ -1,0 +1,15 @@
+{
+  "name": "@wefterjs/test-lab-push",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Opt-in device test plugin: iOS push entitlement and silent push hook. Needs the Push capability on the Apple team and a real device. Never published.",
+  "keywords": ["wefter-plugin"],
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": ["src", "plugin.json", "ios"],
+  "peerDependencies": {
+    "@wefterjs/core": "^1.0.0"
+  },
+  "license": "MIT"
+}

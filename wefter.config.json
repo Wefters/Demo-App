@@ -14,11 +14,15 @@
     "@wefterjs/device",
     "@wefterjs/screen",
     "@wefterjs/share",
-    "@wefterjs/error-test"
+    "@wefterjs/error-test",
+    "@wefterjs/test-lab",
+    "@wefterjs/test-lab-order"
   ],
   "pluginsDir": "node_modules",
   "webDir": "dist",
-  "pluginConfig": {},
+  "pluginConfig": {
+    "testLabApiKey": "test-lab-key-123"
+  },
   "environments": {
     "development": {
       "appId": "dev.sandip.wefter.demo",
