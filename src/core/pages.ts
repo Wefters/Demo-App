@@ -34,6 +34,12 @@ export const pages: DemoPage[] = [
   },
   { name: 'App', icon: 'AppWindow', route: '/app', desc: 'Lifecycle, deep links & back button' },
   { name: 'Scanner', icon: 'ScanLine', route: '/scanner', desc: 'QR & barcode scanning' },
+  {
+    name: 'Background',
+    icon: 'Timer',
+    route: '/background',
+    desc: 'Jobs that run while the app is closed',
+  },
   { name: 'Biometric', icon: 'Fingerprint', route: '/biometric', desc: 'Auth & fingerprint' },
   { name: 'Browser', icon: 'Globe', route: '/browser', desc: 'In-app web browser' },
   { name: 'Clipboard', icon: 'Copy', route: '/clipboard', desc: 'Clipboard read & write' },

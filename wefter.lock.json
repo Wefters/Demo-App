@@ -4,6 +4,10 @@
       "resolved": "1.1.0-beta.0",
       "integrity": "sha256-5b5ecc892a5949f80fcb4537cee9b888e3d13e802fb2e8e5fc26f657dd44cb07"
     },
+    "background": {
+      "resolved": "1.2.0-beta.0",
+      "integrity": "sha256-145244b2a92f981aef863e53205ef3a6695390adef16e564324e64af43807f4e"
+    },
     "biometric": {
       "resolved": "1.1.0-beta.0",
       "integrity": "sha256-0c815357680cabb7d47d65d21b57fb60ed757402090e04520feb72ad73989437"
@@ -22,11 +26,11 @@
     },
     "secure-storage": {
       "resolved": "1.1.0-beta.0",
-      "integrity": "sha256-3a079e6e38223338cabe9d285588c314a948160af275501f960dbd1e2b10d117"
+      "integrity": "sha256-cfe1bdb8c5c5ae609cefce72ac53b9cf22938b93afe2a49d08cfb44659289bec"
     },
     "storage": {
       "resolved": "1.1.0-beta.0",
-      "integrity": "sha256-7537186d0d6b3add79b8a97490516560a83e96a892c5192daa890a0b364a8580"
+      "integrity": "sha256-a01789818fad2a83ccfe0aacd53086774b338ff49475d53500267e8972e0d83e"
     },
     "haptics": {
       "resolved": "1.1.0-beta.0",
@@ -38,7 +42,7 @@
     },
     "network": {
       "resolved": "1.1.0-beta.0",
-      "integrity": "sha256-0f982148a48fce3ad654e71b122b96cca79a7f205e6e85b188e84af38229f088"
+      "integrity": "sha256-908bb729841392eb865166f83ba63b08de025adafa44fb72ddaa5d7895f9cdad"
     },
     "clipboard": {
       "resolved": "1.1.0-beta.0",
@@ -46,7 +50,7 @@
     },
     "device": {
       "resolved": "1.1.0-beta.0",
-      "integrity": "sha256-eea7eb38b76bc5d82812cde2045fb39097af3017c2f921940312ecbfad681098"
+      "integrity": "sha256-db36e9cb9b1b44765eb667dd598d9d609a14ff8f2d6757531b1263d16529973b"
     },
     "screen": {
       "resolved": "1.1.0-beta.0",
@@ -69,5 +73,5 @@
       "integrity": "sha256-0e457cebb2d9691bc6c95d185c83a10349be60f805a865fec6beb3d35c6701bd"
     }
   },
-  "syncedAt": "2026-12-25T10:14:21.082Z"
+  "syncedAt": "2026-12-25T13:21:22.698Z"
 }

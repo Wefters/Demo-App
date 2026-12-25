@@ -1,6 +1,7 @@
 {
   "plugins": [
     "@wefterjs/app",
+    "@wefterjs/background",
     "@wefterjs/biometric",
     "@wefterjs/browser",
     "@wefterjs/flash-light",
@@ -20,6 +21,9 @@
   ],
   "pluginsDir": "node_modules",
   "webDir": "dist",
+  "background": {
+    "entry": "src/background.ts"
+  },
   "pluginConfig": {
     "testLabApiKey": "test-lab-key-123"
   },

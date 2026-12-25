@@ -1,6 +1,20 @@
 {
   "plugins": {
     "app": [],
+    "background": [
+      "Android app hook: onApplicationCreate",
+      "Android permission: android.permission.ACCESS_NETWORK_STATE",
+      "Android permission: android.permission.INTERNET",
+      "Android permission: android.permission.RECEIVE_BOOT_COMPLETED",
+      "Android receiver: .BackgroundBootReceiver (exported)",
+      "iOS app hook: appDidFinishLaunching",
+      "iOS app hook: handleEventsForBackgroundURLSession",
+      "iOS app hook: performBackgroundTask",
+      "iOS background mode: fetch",
+      "iOS background mode: processing",
+      "iOS background task: dev.wefter.background.processing",
+      "iOS background task: dev.wefter.background.refresh"
+    ],
     "biometric": [
       "Android permission: android.permission.USE_BIOMETRIC",
       "iOS permission: NSFaceIDUsageDescription"

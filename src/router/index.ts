@@ -50,6 +50,12 @@ const router = createRouter({
           meta: { title: 'Scanner' },
         },
         {
+          path: 'background',
+          name: 'background',
+          component: () => import('@/views/Background.vue'),
+          meta: { title: 'Background Jobs' },
+        },
+        {
           path: 'biometric',
           name: 'biometric',
           component: () => import('@/views/Biometric.vue'),

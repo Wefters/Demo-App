@@ -19,6 +19,7 @@
     "@lucide/vue": "^1.91.0",
     "@tailwindcss/vite": "^4.3.5",
     "@wefterjs/app": "link:../Plugins/App",
+    "@wefterjs/background": "link:../Plugins/Background",
     "@wefterjs/biometric": "link:../Plugins/Biometric",
     "@wefterjs/browser": "link:../Plugins/Browser",
     "@wefterjs/clipboard": "link:../Plugins/Clipboard",

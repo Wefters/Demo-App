@@ -10,6 +10,7 @@ import { PROJECT_ROOT } from './config.ts'
 import { createOAuthStore, type OAuthStore } from './oauth/store.ts'
 import { basicRouter } from './routes/basic.ts'
 import { deepLinksRouter, wellKnownRouter } from './routes/deep-links.ts'
+import { jobsRouter } from './routes/jobs.ts'
 import { oauthRouter } from './routes/oauth.ts'
 
 /** Options for {@link createApp}; tests pass their own project folder and store. */
@@ -57,6 +58,7 @@ export function createApp(options: AppOptions = {}) {
   app.use(express.urlencoded({ extended: false, limit: '100kb' }))
 
   app.use('/api', basicRouter(projectRoot))
+  app.use('/api/jobs', jobsRouter())
   app.use('/api/oauth', oauthRouter(store, projectRoot))
   app.use('/api/deep-links', deepLinksRouter(projectRoot))
   app.use('/.well-known', wellKnownRouter(projectRoot))

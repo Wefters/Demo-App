@@ -22,6 +22,9 @@ importers:
       '@wefterjs/app':
         specifier: link:../Plugins/App
         version: link:../Plugins/App
+      '@wefterjs/background':
+        specifier: link:../Plugins/Background
+        version: link:../Plugins/Background
       '@wefterjs/biometric':
         specifier: link:../Plugins/Biometric
         version: link:../Plugins/Biometric
