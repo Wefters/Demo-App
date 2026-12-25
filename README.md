@@ -26,7 +26,7 @@ The application organizes each plugin test harness into dedicated routes located
 | View                | Route             | Tested functionality                                                                         |
 | ------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
 | `App.vue`           | `/app`            | Lifecycle transitions, deep links, back button interception, app info, and process controls. |
-| `Biometric.vue`     | `/biometric`      | Availability checks, biometry type detection, and native authentication prompts.             |
+| `Biometric.vue`     | `/biometric`      | Availability checks, native authentication prompts, and secrets only biometrics can unlock.  |
 | `Browser.vue`       | `/browser`        | Custom Tabs, SFSafariViewController, navigation controls, and OAuth flows.                   |
 | `Clipboard.vue`     | `/clipboard`      | Writing text and URLs, reading clipboard contents, and clearing the pasteboard.              |
 | `Device.vue`        | `/device`         | Hardware metadata, unique vendor UUID, battery level, and charging state listeners.          |
