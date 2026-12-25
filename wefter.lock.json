@@ -6,7 +6,7 @@
     },
     "biometric": {
       "resolved": "1.1.0-beta.0",
-      "integrity": "sha256-d0353a5363547ca19b23c4f9ce12488d41d0fd738ef3775147e1dc5fbf37704b"
+      "integrity": "sha256-0c815357680cabb7d47d65d21b57fb60ed757402090e04520feb72ad73989437"
     },
     "browser": {
       "resolved": "1.1.0-beta.0",
@@ -42,7 +42,7 @@
     },
     "clipboard": {
       "resolved": "1.1.0-beta.0",
-      "integrity": "sha256-5934ae440bf1c7ecd3fc789ec7c4a7f9b4c3789e460da650b0c3766238e4d9e0"
+      "integrity": "sha256-96d8b468185bce27531176c52b97396e31ccb19f060010b8109f00ee1c28048b"
     },
     "device": {
       "resolved": "1.1.0-beta.0",
@@ -69,5 +69,5 @@
       "integrity": "sha256-0e457cebb2d9691bc6c95d185c83a10349be60f805a865fec6beb3d35c6701bd"
     }
   },
-  "syncedAt": "2026-12-12T18:37:25.309Z"
+  "syncedAt": "2026-12-25T10:14:21.082Z"
 }
