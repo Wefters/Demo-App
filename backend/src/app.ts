@@ -6,17 +6,21 @@
  */
 
 import express, { type NextFunction, type Request, type Response } from 'express'
-import { PROJECT_ROOT } from './config.ts'
+import { PROJECT_ROOT, SECRETS_DIR } from './config.ts'
 import { createOAuthStore, type OAuthStore } from './oauth/store.ts'
+import { readPushSenders, type PushSenders } from './push/keys.ts'
 import { basicRouter } from './routes/basic.ts'
 import { deepLinksRouter, wellKnownRouter } from './routes/deep-links.ts'
 import { jobsRouter } from './routes/jobs.ts'
 import { oauthRouter } from './routes/oauth.ts'
+import { pushRouter } from './routes/push.ts'
 
 /** Options for {@link createApp}; tests pass their own project folder and store. */
 export interface AppOptions {
   projectRoot?: string
   store?: OAuthStore
+  /** Sends push messages; read from `secrets/` by default. */
+  pushSenders?: PushSenders
   log?: boolean
 }
 
@@ -51,6 +55,15 @@ export function createApp(options: AppOptions = {}) {
   const store = options.store ?? createOAuthStore()
   const app = express()
 
+  // Kept once complete, as a sender holds its connection open; until then, a key added later is found.
+  let senders = options.pushSenders
+  const pushSenders = () => {
+    if (senders) return senders
+    const found = readPushSenders(SECRETS_DIR, projectRoot)
+    if (found.missing.length === 0) senders = found
+    return found
+  }
+
   app.disable('x-powered-by')
   if (options.log !== false) app.use(requestLogger)
   app.use(cors)
@@ -60,6 +73,7 @@ export function createApp(options: AppOptions = {}) {
   app.use('/api', basicRouter(projectRoot))
   app.use('/api/jobs', jobsRouter())
   app.use('/api/oauth', oauthRouter(store, projectRoot))
+  app.use('/api/push', pushRouter(pushSenders))
   app.use('/api/deep-links', deepLinksRouter(projectRoot))
   app.use('/.well-known', wellKnownRouter(projectRoot))
 

@@ -30,6 +30,8 @@
     "@wefterjs/flash-light": "link:../Plugins/FlashLight",
     "@wefterjs/haptics": "link:../Plugins/Haptics",
     "@wefterjs/network": "link:../Plugins/Network",
+    "@wefterjs/notifications": "link:../Plugins/Notifications",
+    "@wefterjs/push-notification": "link:../Plugins/PushNotification",
     "@wefterjs/scanner": "link:../Plugins/Scanner",
     "@wefterjs/screen": "link:../Plugins/Screen",
     "@wefterjs/secure-storage": "link:../Plugins/SecureStorage",

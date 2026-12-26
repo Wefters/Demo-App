@@ -9,6 +9,7 @@ import App from './App.vue'
 import router from './router'
 import { installDeepLinkRouting } from './core/deep-links'
 import { installTapToDismissKeyboard } from './core/keyboard'
+import { installNotifications } from './core/notifications'
 import { hideSplashWhenReady } from './core/splash'
 
 const app = createApp(App)
@@ -31,7 +32,8 @@ app.use(createPinia())
 app.use(router)
 installDeepLinkRouting(router)
 installTapToDismissKeyboard()
-
+// Fails in a plain browser, which has no plugins.
+installNotifications().catch((error) => console.info('Notifications are not available:', error))
 
 app.mount('#app')
 hideSplashWhenReady(router)

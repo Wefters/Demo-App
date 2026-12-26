@@ -21,11 +21,12 @@ Node runs the TypeScript directly (type stripping, Node 22.18 or later), so ther
 
 Copy `.env.example` to `.env` to change them:
 
-| Variable              | Default     | Description                                                                                                |
-| --------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| `PORT`                | `4000`      | Port to listen on. Change `API_PROXY_TARGET` in the app's `.env.local` to match.                           |
-| `HOST`                | `127.0.0.1` | Interface to listen on. `0.0.0.0` makes it reachable from the network (then set the app's `VITE_API_URL`). |
-| `OAUTH_REDIRECT_URIS` | none        | Extra redirect URIs the OAuth server accepts, comma-separated.                                             |
+| Variable              | Default              | Description                                                                                                |
+| --------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `PORT`                | `4000`               | Port to listen on. Change `API_PROXY_TARGET` in the app's `.env.local` to match.                           |
+| `HOST`                | `127.0.0.1`          | Interface to listen on. `0.0.0.0` makes it reachable from the network (then set the app's `VITE_API_URL`). |
+| `APNS_TEAM_ID`        | `signing.ios.teamId` | The Apple team that owns the push key.                                                                     |
+| `OAUTH_REDIRECT_URIS` | none                 | Extra redirect URIs the OAuth server accepts, comma-separated.                                             |
 
 The app's environments in `../wefter.config.json` decide the deep link schemes and the sign-in redirects that are accepted, read on every request.
 
@@ -54,6 +55,16 @@ Rules it enforces, so mistakes show up as they would with a real provider:
 - Codes work once and expire after 60 seconds; access tokens after 15 minutes; refresh tokens after 7 days.
 - The code must be exchanged with the same `redirect_uri` it was issued for.
 
+### Push messages
+
+Sends messages to phones that turned push on in the app's Push page. Put your keys in [secrets](secrets/README.md) first; Git ignores them.
+
+- `GET /api/push`: which services are ready, what is missing, and how many phones are registered.
+- `POST /api/push/devices` with what `Push.register()` returned and `appId` (the app's bundle id or application id) keeps a phone, in memory. `DELETE` with `target` forgets it.
+- `POST /api/push/send` with `{ "message": { "title", "body", "link", "data", "actions", … }, "target"?, "delay"? }` sends to one phone, or to all. `delay` waits that many seconds, so you can close the app. A message without title and body is silent.
+
+`src/push/` uses only Node, so you can copy it into your own server. Anyone who reaches this backend can send messages: a real server must check who is asking.
+
 ### Deep link testing
 
 - `GET /api/deep-links`: each environment's test links, built from `deepLinks` in `wefter.config.json`.
@@ -70,6 +81,9 @@ src/
   config.ts            settings and the app environments from wefter.config.json
   html.ts              page layout and escaping
   oauth/store.ts       in-memory requests, codes and tokens; PKCE helpers
+  push/message.ts      a message in the form Apple and Firebase want
+  push/apns.ts, fcm.ts send it; keys.ts reads secrets/
+  routes/push.ts       registered phones and sending
   routes/basic.ts      health and echo
   routes/oauth.ts      the mock OAuth server
   routes/deep-links.ts deep link test page, redirect and .well-known files

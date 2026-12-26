@@ -7,8 +7,9 @@ import { getPlatformInfo } from '@wefterjs/core'
 import { FinalError, onTask, sendToApp } from '@wefterjs/background/worker'
 import { Device } from '@wefterjs/device'
 import { Network } from '@wefterjs/network'
+import { Notifications } from '@wefterjs/notifications'
 import { Storage } from '@wefterjs/storage'
-import { FEED_KEY, VISITS_KEY } from './config/background'
+import { FEED_KEY, SILENT_PUSH_KEY, VISITS_KEY } from './config/background'
 
 /** Fetches the feed and stores it, so the app shows it at once when it opens. */
 onTask<{ apiUrl: string }>('refreshFeed', async ({ data, signal }) => {
@@ -43,6 +44,26 @@ onTask<{ final?: boolean }>('fails', ({ data, attempt }) => {
   if (data?.final) throw new FinalError('This never works, so it is not tried again.')
   if (attempt < 3) throw new Error(`Try ${attempt} failed on purpose.`)
   return { attempt }
+})
+
+/** Sends what the user typed into a notification to the backend, without opening the app. */
+onTask<{ apiUrl: string }>('sendReply', async ({ data, event, signal }) => {
+  const { id, actionId, input } = event as { id: string; actionId: string; input?: string }
+  const response = await fetch(`${data.apiUrl}/jobs/inbox`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id, actionId, input }),
+    signal,
+  })
+  if (!response.ok) throw new Error(`The server answered ${response.status}`)
+  await Notifications.show({ title: 'Sent', body: input ?? actionId, sound: false })
+})
+
+/** Keeps what the last silent push brought, so the Push page can show it. */
+onTask('silentPush', async ({ event }) => {
+  const value = { at: new Date().toISOString(), event: event as object }
+  await Storage.set({ key: SILENT_PUSH_KEY, value })
+  return value
 })
 
 /** Shows what a background script can use. */

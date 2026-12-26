@@ -56,6 +56,18 @@ const router = createRouter({
           meta: { title: 'Background Jobs' },
         },
         {
+          path: 'notifications',
+          name: 'notifications',
+          component: () => import('@/views/Notifications.vue'),
+          meta: { title: 'Notifications' },
+        },
+        {
+          path: 'push',
+          name: 'push',
+          component: () => import('@/views/Push.vue'),
+          meta: { title: 'Push Messages' },
+        },
+        {
           path: 'biometric',
           name: 'biometric',
           component: () => import('@/views/Biometric.vue'),

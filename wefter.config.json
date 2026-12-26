@@ -11,6 +11,8 @@
     "@wefterjs/haptics",
     "@wefterjs/dialog",
     "@wefterjs/network",
+    "@wefterjs/notifications",
+    "@wefterjs/push-notification",
     "@wefterjs/clipboard",
     "@wefterjs/device",
     "@wefterjs/screen",
@@ -23,6 +25,16 @@
   "webDir": "dist",
   "background": {
     "entry": "src/background.ts"
+  },
+  "notifications": {
+    "icon": "assets/notification.svg",
+    "color": "#3366FF",
+    "exactAlarms": true
+  },
+  "nativeFiles": {
+    "android": [
+      "google-services.json"
+    ]
   },
   "pluginConfig": {
     "testLabApiKey": "test-lab-key-123"

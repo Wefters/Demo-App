@@ -17,7 +17,7 @@ Developers can launch the application on an Android device, iOS simulator, or st
 - **Routing**: Vue Router 5
 - **Icons**: Lucide Vue
 - **HTTP**: axios, against the local test backend in `backend/` (Express 5)
-- **Bridge and plugins**: `@wefterjs/core`, `@wefterjs/devtools`, and all 15 official Wefter plugins
+- **Bridge and plugins**: `@wefterjs/core`, `@wefterjs/devtools`, and all 17 official Wefter plugins
 
 ## Plugin test views
 
@@ -26,6 +26,9 @@ The application organizes each plugin test harness into dedicated routes located
 | View                | Route             | Tested functionality                                                                         |
 | ------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
 | `App.vue`           | `/app`            | Lifecycle transitions, deep links, back button interception, app info, and process controls. |
+| `Background.vue`    | `/background`     | Jobs on a timer, on events or once, their history, and background JavaScript.                |
+| `Notifications.vue` | `/notifications`  | Showing, scheduling, buttons, typed answers, groups, and answers handled by a job.           |
+| `Push.vue`          | `/push`           | Registering, and messages the test backend sends, with your own keys in `backend/secrets`.   |
 | `Biometric.vue`     | `/biometric`      | Availability checks, native authentication prompts, and secrets only biometrics can unlock.  |
 | `Browser.vue`       | `/browser`        | Custom Tabs, SFSafariViewController, navigation controls, and OAuth flows.                   |
 | `Clipboard.vue`     | `/clipboard`      | Writing text and URLs, reading clipboard contents, and clearing the pasteboard.              |

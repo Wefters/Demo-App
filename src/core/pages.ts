@@ -40,6 +40,13 @@ export const pages: DemoPage[] = [
     route: '/background',
     desc: 'Jobs that run while the app is closed',
   },
+  {
+    name: 'Notifications',
+    icon: 'Bell',
+    route: '/notifications',
+    desc: 'Show, schedule, buttons & taps',
+  },
+  { name: 'Push', icon: 'BellRing', route: '/push', desc: 'Messages from your server' },
   { name: 'Biometric', icon: 'Fingerprint', route: '/biometric', desc: 'Auth & fingerprint' },
   { name: 'Browser', icon: 'Globe', route: '/browser', desc: 'In-app web browser' },
   { name: 'Clipboard', icon: 'Copy', route: '/clipboard', desc: 'Clipboard read & write' },

@@ -17,6 +17,9 @@ export const HOST = process.env.HOST ?? '127.0.0.1'
 /** The Demo App folder, which holds `wefter.config.json`. */
 export const PROJECT_ROOT = fileURLToPath(new URL('../..', import.meta.url))
 
+/** Where the keys for push messages are (see its README). Git ignores it. */
+export const SECRETS_DIR = fileURLToPath(new URL('../secrets', import.meta.url))
+
 /** Extra redirect URIs the mock OAuth server accepts, as a comma-separated list in `OAUTH_REDIRECT_URIS`. */
 export const EXTRA_REDIRECT_URIS = (process.env.OAUTH_REDIRECT_URIS ?? '')
   .split(',')

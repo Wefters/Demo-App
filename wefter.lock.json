@@ -6,7 +6,7 @@
     },
     "background": {
       "resolved": "1.2.0-beta.0",
-      "integrity": "sha256-145244b2a92f981aef863e53205ef3a6695390adef16e564324e64af43807f4e"
+      "integrity": "sha256-62ec67a2894d95bfb2853e70aaf8a43b91511a61ea86d99268b6059b9978deb7"
     },
     "biometric": {
       "resolved": "1.1.0-beta.0",
@@ -44,6 +44,14 @@
       "resolved": "1.1.0-beta.0",
       "integrity": "sha256-908bb729841392eb865166f83ba63b08de025adafa44fb72ddaa5d7895f9cdad"
     },
+    "notifications": {
+      "resolved": "1.2.0-beta.0",
+      "integrity": "sha256-da6316feaec9223629aa6329759dfbf285969f4711594296e035750d55fc3f44"
+    },
+    "push-notification": {
+      "resolved": "1.2.0-beta.0",
+      "integrity": "sha256-b59cf6b26e066a08dce7bc9777d1eeccb4ff15e8851bad9a40a015b9a8ee5d4a"
+    },
     "clipboard": {
       "resolved": "1.1.0-beta.0",
       "integrity": "sha256-96d8b468185bce27531176c52b97396e31ccb19f060010b8109f00ee1c28048b"
@@ -73,5 +81,5 @@
       "integrity": "sha256-0e457cebb2d9691bc6c95d185c83a10349be60f805a865fec6beb3d35c6701bd"
     }
   },
-  "syncedAt": "2026-12-25T13:21:22.698Z"
+  "syncedAt": "2026-12-26T22:50:09.337Z"
 }
