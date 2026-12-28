@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "000000000000",
-    "project_id": "placeholder-project",
-    "storage_bucket": "placeholder-project.appspot.com"
+    "project_number": "1028532038919",
+    "project_id": "test-projects-e1f36",
+    "storage_bucket": "test-projects-e1f36.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:000000000000:android:0000000000000001",
+        "mobilesdk_app_id": "1:1028532038919:android:d0a50998e8c5590b0569a2",
         "android_client_info": {
           "package_name": "dev.sandip.wefter.demo"
         }
@@ -15,26 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "PLACEHOLDER-REPLACE-WITH-YOUR-FIREBASE-FILE"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:000000000000:android:0000000000000002",
-        "android_client_info": {
-          "package_name": "com.wefter.demo"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "PLACEHOLDER-REPLACE-WITH-YOUR-FIREBASE-FILE"
+          "current_key": "AIzaSyBjUvZXfQooU3dSD9WDprL9B7GpmX75hNE"
         }
       ],
       "services": {

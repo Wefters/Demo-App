@@ -23,7 +23,7 @@
     "@wefterjs/biometric": "link:../Plugins/Biometric",
     "@wefterjs/browser": "link:../Plugins/Browser",
     "@wefterjs/clipboard": "link:../Plugins/Clipboard",
-    "@wefterjs/core": "^1.0.0",
+    "@wefterjs/core": "^1.1.0",
     "@wefterjs/device": "link:../Plugins/Device",
     "@wefterjs/dialog": "link:../Plugins/Dialog",
     "@wefterjs/error-test": "link:../Plugins/ErrorTest",

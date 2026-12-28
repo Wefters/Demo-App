@@ -34,3 +34,6 @@ __screenshots__/
 
 *.timestamp-*-*.mjs
 .wefter/
+
+# A Firebase private key downloaded into the wrong folder; it belongs in backend/secrets.
+*-firebase-adminsdk-*.json
