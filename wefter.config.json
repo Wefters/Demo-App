@@ -1,6 +1,7 @@
 {
   "plugins": [
     "@wefterjs/app",
+    "@wefterjs/background",
     "@wefterjs/biometric",
     "@wefterjs/browser",
     "@wefterjs/flash-light",
@@ -10,15 +11,34 @@
     "@wefterjs/haptics",
     "@wefterjs/dialog",
     "@wefterjs/network",
+    "@wefterjs/notifications",
+    "@wefterjs/push-notification",
     "@wefterjs/clipboard",
     "@wefterjs/device",
     "@wefterjs/screen",
     "@wefterjs/share",
-    "@wefterjs/error-test"
+    "@wefterjs/error-test",
+    "@wefterjs/test-lab",
+    "@wefterjs/test-lab-order"
   ],
   "pluginsDir": "node_modules",
   "webDir": "dist",
-  "pluginConfig": {},
+  "background": {
+    "entry": "src/background.ts"
+  },
+  "notifications": {
+    "icon": "assets/notification.svg",
+    "color": "#3366FF",
+    "exactAlarms": true
+  },
+  "nativeFiles": {
+    "android": [
+      "google-services.json"
+    ]
+  },
+  "pluginConfig": {
+    "testLabApiKey": "test-lab-key-123"
+  },
   "environments": {
     "development": {
       "appId": "dev.sandip.wefter.demo",

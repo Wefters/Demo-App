@@ -1,0 +1,11 @@
+{
+  "name": "test-lab-push",
+  "manifestVersion": 5,
+  "wefter": ">=1.1.0-0 <2",
+  "platforms": ["ios"],
+  "ios": {
+    "entitlements": { "aps-environment": "development" },
+    "infoPlist": { "UIBackgroundModes": ["remote-notification"] }
+  },
+  "methods": ["registerForPush"]
+}

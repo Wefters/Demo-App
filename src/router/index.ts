@@ -50,6 +50,24 @@ const router = createRouter({
           meta: { title: 'Scanner' },
         },
         {
+          path: 'background',
+          name: 'background',
+          component: () => import('@/views/Background.vue'),
+          meta: { title: 'Background Jobs' },
+        },
+        {
+          path: 'notifications',
+          name: 'notifications',
+          component: () => import('@/views/Notifications.vue'),
+          meta: { title: 'Notifications' },
+        },
+        {
+          path: 'push',
+          name: 'push',
+          component: () => import('@/views/Push.vue'),
+          meta: { title: 'Push Messages' },
+        },
+        {
           path: 'biometric',
           name: 'biometric',
           component: () => import('@/views/Biometric.vue'),
@@ -120,6 +138,18 @@ const router = createRouter({
           name: 'share',
           component: () => import('@/views/Share.vue'),
           meta: { title: 'Share' },
+        },
+        {
+          path: 'error-test',
+          name: 'error-test',
+          component: () => import('@/views/ErrorTest.vue'),
+          meta: { title: 'Error Test' },
+        },
+        {
+          path: 'test-lab',
+          name: 'test-lab',
+          component: () => import('@/views/TestLab.vue'),
+          meta: { title: 'Test Lab' },
         },
         {
           path: 'backend',

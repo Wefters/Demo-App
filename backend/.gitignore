@@ -1,2 +1,7 @@
 node_modules
 .env
+
+# Push keys. Never commit these: whoever has them can send messages to every user of the app.
+secrets/*
+!secrets/README.md
+*.p8

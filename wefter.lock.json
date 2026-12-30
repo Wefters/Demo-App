@@ -1,65 +1,85 @@
 {
   "plugins": {
     "app": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-83f4b6272f4b027f84bbaa3d59305866053573864fd7c517eda12dc91f8f790c"
+      "resolved": "1.1.0",
+      "integrity": "sha256-0abd4032b78a4801c064dd6e482f07139594ab718cb4cab0d636fab0209c7d87"
+    },
+    "background": {
+      "resolved": "1.1.0",
+      "integrity": "sha256-561bc99fec8fec28f2c11e90f262fbae3a90e4e063a7dd25526c9c6e0cb2deba"
     },
     "biometric": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-571e2982f8f3677be2206cc5437549308ec99de0e95a574ff914f35dd1f2780b"
+      "resolved": "1.1.0",
+      "integrity": "sha256-d3cd449d5f711b1c5d3bf2f5e48663a6fcf111682f746221a44661454f2de1fc"
     },
     "browser": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-80fd72a4ef798e6fbe093333252789d0fd6ca6164bca7212cdd40c70c59b08f4"
+      "resolved": "1.1.0",
+      "integrity": "sha256-59b80c172bdb3e9256c1f082a8fb7024502fd56ad8f117f2f7e0f2bb133cf04e"
     },
     "flash-light": {
-      "resolved": "1.0.1",
-      "integrity": "sha256-ea5f15349b35a51d0718c1dad92a2cf01503e064aa8f512efba1522aac13f7aa"
+      "resolved": "1.1.0",
+      "integrity": "sha256-ee58fea7365013491f4156633904accfb416e94f0648eade6a6fcdde862146d3"
     },
     "scanner": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-63788e8d80338118f7897165eb1098e3473a41934aa7884562598d9e74c01c43"
+      "resolved": "1.1.0",
+      "integrity": "sha256-82862a3e98ff4379824aefdeea7d2152aab86a8557e08ef7bcf3f8e0a80543f9"
     },
     "secure-storage": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-f445e5e0d13e66554c4c042074ad95e4592a47d79be42dc98b10243570d20652"
+      "resolved": "1.1.0",
+      "integrity": "sha256-7b8b4c1b27fe4aa62ffeeca2855526991d415e2a3967ec405680245dfa9bef6d"
     },
     "storage": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-b8cb48d75c5642cd64b13792e53c2c3081284f6396be3f7505194fdb6cbea8aa"
+      "resolved": "1.1.0",
+      "integrity": "sha256-e3d361cafa41b3394de288822350b307598cbe33583967cff8d86ca8e7c7473b"
     },
     "haptics": {
-      "resolved": "1.0.1",
-      "integrity": "sha256-2572cf0a7af8b2cc804851d717af66e2bf50d442847899923e42ebcd71ee8137"
+      "resolved": "1.1.0",
+      "integrity": "sha256-52f5983d29583d74a3deadf7cd96a20f07be381cf9a46e21c7d0b3871f8504b1"
     },
     "dialog": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-c97fbdc9de7a11a43a22c8541801432ee136e865c250d99b9c74da329b6c61b9"
+      "resolved": "1.1.0",
+      "integrity": "sha256-fa48ea1c916089f3e59bedc3a1113a17c60567b3c65e6332664c6557bf9ec3d3"
     },
     "network": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-706fe8aa02e2caa6cd7f1b26f9951cf5b2a2e69bf9f03db03aeec2fa219d1514"
+      "resolved": "1.1.0",
+      "integrity": "sha256-800cdb9c9c8ed00a208d23fa91037ea3fbc0d886b44ecb04ffeb560ffd0c5b18"
+    },
+    "notifications": {
+      "resolved": "1.1.0",
+      "integrity": "sha256-0dc7197c9ed7b99466f5b6659405a8901868ae5c1f4297e8abda73b9b7a67f95"
+    },
+    "push-notification": {
+      "resolved": "1.1.0",
+      "integrity": "sha256-839e2e88d8506a2e1dc07b023f87cdd4d5e504761e018d44b71ad06a0e6d6ef0"
     },
     "clipboard": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-88afccd378ad973d0cac91fbeab754a4cac9f4e5685cbc774120d21d65ff4a70"
+      "resolved": "1.1.0",
+      "integrity": "sha256-1b6a031af3b3235bb5153bed926986aec0fc976e0807c28a302852ea973dcadf"
     },
     "device": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-328068f1f3400c8f2f0af0bc05ffa8fe033c94dc3e5880137d27b3fb3d8541c7"
+      "resolved": "1.1.0",
+      "integrity": "sha256-ae2eeec1e0722e6d4ba2827dfc343bc33244aec63a11820e2e46622b33ac8659"
     },
     "screen": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-1c0030716be05e56edd751ea0f4069ff56e18e7e48a4fc62e20e8fe48668d1c7"
+      "resolved": "1.1.0",
+      "integrity": "sha256-a9c511d614c5428b310bf04afe82fa76940df7c50df50562f80c7c96af7609a8"
     },
     "share": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-3a8ca3a6a81866a381945f8e992b07077e8887a2791a10e688d4d34017e1559c"
+      "resolved": "1.1.0",
+      "integrity": "sha256-f48cb72591bc3754f549c66648cf7cba385bfd67ed69d1ab9e3f14fce604ce2d"
     },
     "error-test": {
-      "resolved": "1.0.0",
-      "integrity": "sha256-70395c56739d39b5adde18ddb075c8a94620352febb5c67db5f007b8b69e6d6f"
+      "resolved": "1.1.0-beta.0",
+      "integrity": "sha256-229fe5f62fdea7820cc9442bd81e41fa5b7535cb4d672e4ba784d504bb41696d"
+    },
+    "test-lab": {
+      "resolved": "0.0.0",
+      "integrity": "sha256-263259801eaa26f2804513b3ecabfa1e065bfc606eb305422d98aecfe8f53f33"
+    },
+    "test-lab-order": {
+      "resolved": "0.0.0",
+      "integrity": "sha256-0e457cebb2d9691bc6c95d185c83a10349be60f805a865fec6beb3d35c6701bd"
     }
   },
-  "syncedAt": "2026-12-12T09:29:51.501Z"
+  "syncedAt": "2026-12-30T09:10:58.300Z"
 }

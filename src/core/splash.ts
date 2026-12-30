@@ -14,6 +14,9 @@ export async function hideSplashWhenReady(router: Router): Promise<void> {
   try {
     await hideSplash()
   } catch (error) {
-    console.warn('[Wefter] Could not hide the splash screen; it closes after splash.maxDuration.', error)
+    console.warn(
+      '[Wefter] Could not hide the splash screen; it closes after splash.maxDuration.',
+      error,
+    )
   }
 }

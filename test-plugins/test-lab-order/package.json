@@ -1,0 +1,9 @@
+{
+  "name": "@wefterjs/test-lab-order",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Device test plugin: a launch hook that logs, to check hook order and that a throwing hook doesn't stop the next one. Never published.",
+  "keywords": ["wefter-plugin"],
+  "files": ["plugin.json", "android", "ios"],
+  "license": "MIT"
+}

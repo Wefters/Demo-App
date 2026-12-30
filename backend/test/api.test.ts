@@ -42,6 +42,41 @@ async function json(res: Response | Promise<Response>): Promise<any> {
   return (await res).json()
 }
 
+describe('jobs', () => {
+  it('keeps what jobs send, and counts repeats of the same run', async () => {
+    const send = (key: string) =>
+      fetch(`${base}/api/jobs/inbox`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+        body: '{"a":1}',
+      })
+    await fetch(`${base}/api/jobs/inbox`, { method: 'DELETE' })
+    assert.equal((await send('one')).status, 201)
+    assert.equal((await send('one')).status, 200)
+    await send('two')
+    const { items } = await json(fetch(`${base}/api/jobs/inbox`))
+    assert.deepEqual(
+      items.map((i: any) => [i.key, i.times, i.body.a, i.signedIn]),
+      [
+        ['two', 1, 1, false],
+        ['one', 2, 1, false],
+      ],
+    )
+  })
+
+  it('fails as often as asked, then works', async () => {
+    const url = `${base}/api/jobs/flaky?key=t&fail=2&status=429&retryAfter=1`
+    const first = await fetch(url)
+    assert.deepEqual([first.status, first.headers.get('retry-after')], [429, '1'])
+    assert.equal((await fetch(url)).status, 429)
+    assert.deepEqual(await json(fetch(url)), { ok: true, tries: 3 })
+  })
+
+  it('gives a feed', async () => {
+    assert.equal((await json(fetch(`${base}/api/jobs/feed`))).items.length, 3)
+  })
+})
+
 /** A PKCE verifier and its S256 challenge. */
 function pkce() {
   const verifier = randomBytes(32).toString('base64url')

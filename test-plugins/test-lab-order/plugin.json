@@ -1,0 +1,6 @@
+{
+  "name": "test-lab-order",
+  "manifestVersion": 5,
+  "wefter": ">=1.1.0-0 <2",
+  "platforms": ["android", "ios"]
+}

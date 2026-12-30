@@ -34,3 +34,10 @@ __screenshots__/
 
 *.timestamp-*-*.mjs
 .wefter/
+
+# A Firebase private key downloaded into the wrong folder; it belongs in backend/secrets.
+*-firebase-adminsdk-*.json
+
+# Local Firebase client configs (copy google-services.json.example to google-services.json).
+google-services.json
+GoogleService-Info.plist
