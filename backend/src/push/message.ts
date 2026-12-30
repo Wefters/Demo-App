@@ -17,6 +17,10 @@ export interface PushMessage {
   id?: string
   /** Android: the notification channel. */
   channel?: string
+  /** Photo URL or app asset path (e.g. `/notification.png`). */
+  image?: string
+  /** Whether to play a sound (default: true). */
+  sound?: boolean
   /** Stacks messages of one conversation or order. */
   group?: string
   /** iOS: the number on the app icon. */
@@ -69,12 +73,13 @@ export function toApns(message: PushMessage, topic: string, now = Date.now()) {
         ? { 'content-available': 1 }
         : defined({
             alert: defined({ title: message.title, body: message.body }),
-            sound: 'default',
+            sound: message.sound === false ? undefined : 'default',
             badge: message.badge,
             category: message.actions,
             'thread-id': message.group,
+            ...(message.image ? { 'mutable-content': 1 } : {}),
           }),
-      wefter: defined({ id: message.id, link: message.link, data: message.data }),
+      wefter: defined({ id: message.id, link: message.link, data: message.data, image: message.image }),
     },
   }
 }
@@ -85,7 +90,11 @@ export function toApns(message: PushMessage, topic: string, now = Date.now()) {
  */
 export function toFcm(message: PushMessage, installationId: string) {
   const silent = isSilent(message)
-  const drawnByApp = message.actions !== undefined || message.group !== undefined
+  const drawnByApp =
+    message.actions !== undefined ||
+    message.group !== undefined ||
+    message.image !== undefined ||
+    message.sound !== undefined
   const own = defined({
     id: message.id,
     link: message.link,
@@ -97,6 +106,8 @@ export function toFcm(message: PushMessage, installationId: string) {
           actions: message.actions,
           group: message.group,
           channel: message.channel,
+          image: message.image,
+          sound: message.sound,
         }
       : {}),
   })

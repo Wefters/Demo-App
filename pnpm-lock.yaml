@@ -56,11 +56,11 @@ importers:
         specifier: link:../Plugins/Network
         version: link:../Plugins/Network
       '@wefterjs/notifications':
-        specifier: link:../Plugins/Notifications
-        version: link:../Plugins/Notifications
+        specifier: link:../Plugins/Notification
+        version: link:../Plugins/Notification
       '@wefterjs/push-notification':
-        specifier: link:../Plugins/PushNotification
-        version: link:../Plugins/PushNotification
+        specifier: link:../Plugins/Push-Notification
+        version: link:../Plugins/Push-Notification
       '@wefterjs/scanner':
         specifier: link:../Plugins/Scanner
         version: link:../Plugins/Scanner

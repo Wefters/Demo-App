@@ -78,7 +78,16 @@
     </div>
 
     <div class="p-4 bg-surface border border-border-subtle rounded-2xl flex flex-col gap-2">
-      <h3 class="text-sm font-bold text-text-primary m-0">Last runs</h3>
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-bold text-text-primary m-0">Last runs</h3>
+        <button
+          v-if="runs.length > 0"
+          class="px-3 py-1.5 bg-surface-raised hover:bg-danger-bg text-danger-text font-bold text-xs rounded-xl cursor-pointer"
+          @click="clearRuns"
+        >
+          Clear all
+        </button>
+      </div>
       <p v-if="runs.length === 0" class="text-xs text-text-tertiary m-0">Nothing has run yet.</p>
       <div
         v-for="run in runs"
@@ -139,7 +148,13 @@ const TOKEN_KEY = 'background.token'
 const status = ref<BackgroundStatus | null>(null)
 const jobs = ref<JobInfo[]>([])
 const runs = ref<JobRun[]>([])
+const clearedAt = ref(0)
 const logs = ref<LogItem[]>([])
+
+function clearRuns() {
+  clearedAt.value = Date.now()
+  runs.value = []
+}
 
 const groups: Array<{ title: string; desc: string; actions: Action[] }> = [
   {
@@ -153,7 +168,7 @@ const groups: Array<{ title: string; desc: string; actions: Action[] }> = [
             id: 'refresh-feed',
             when: { every: '15m' },
             needs: { network: 'any' },
-            run: { task: 'refreshFeed', data: { apiUrl: apiUrl('') } },
+            run: { task: 'refreshFeed', data: { apiUrl: apiUrl('').replace(/\/+$/, '') } },
           }),
       },
       { label: 'Show the stored feed', run: () => Storage.get({ key: FEED_KEY }) },
@@ -287,7 +302,9 @@ async function refresh() {
   try {
     ;[jobs.value, runs.value, status.value] = await Promise.all([
       Background.list(),
-      Background.history().then((all) => all.slice(0, 15)),
+      Background.history().then((all) =>
+        all.filter((r) => r.finishedAt > clearedAt.value).slice(0, 15),
+      ),
       Background.getStatus(),
     ])
   } catch (error) {

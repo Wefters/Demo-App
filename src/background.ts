@@ -13,7 +13,7 @@ import { FEED_KEY, SILENT_PUSH_KEY, VISITS_KEY } from './config/background'
 
 /** Fetches the feed and stores it, so the app shows it at once when it opens. */
 onTask<{ apiUrl: string }>('refreshFeed', async ({ data, signal }) => {
-  const response = await fetch(`${data.apiUrl}/jobs/feed`, { signal })
+  const response = await fetch(`${data.apiUrl.replace(/\/+$/, '')}/jobs/feed`, { signal })
   if (!response.ok) throw new Error(`The feed answered ${response.status}`)
   const feed = await response.json()
   await Storage.set({ key: FEED_KEY, value: feed })

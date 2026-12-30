@@ -69,6 +69,20 @@ function send(message: Record<string, unknown>, delay = 5) {
   return call('/send', 'POST', { message, delay, target: target.value.target })
 }
 
+/** Ensures the high-importance `alerts` channel and `message` action buttons exist on the device. */
+async function ensureShowcaseSetup() {
+  await Notifications.createChannel({ id: 'alerts', name: 'Alerts', importance: 'high' })
+  await Notifications.setActions([
+    {
+      id: 'message',
+      actions: [
+        { id: 'yes', title: 'Yes' },
+        { id: 'no', title: 'No' },
+      ],
+    },
+  ])
+}
+
 const groups: ActionGroup[] = [
   {
     title: 'This phone',
@@ -100,27 +114,109 @@ const groups: ActionGroup[] = [
   },
   {
     title: 'Send in 5 seconds',
-    desc: 'Leave or close the app meanwhile.',
+    desc: 'Leave or close the app meanwhile. Uses a high-importance channel so alerts pop up on screen.',
     actions: [
       {
-        label: 'Order shipped',
-        run: () =>
-          send({
-            id: 'order-5',
-            title: 'Order shipped',
-            body: 'Arriving Tuesday',
-            link: '/storage',
-            data: { orderId: 5 },
-            channel: 'orders',
-          }),
+        label: 'Popup with photo & buttons',
+        run: async () => {
+          await ensureShowcaseSetup()
+          return send({
+            id: 'photo-order-42',
+            title: 'Order #42 Ready',
+            body: 'Tap to open or pick an action below.',
+            channel: 'alerts',
+            image: '/notification.png',
+            actions: 'message',
+            link: '/push',
+            data: { orderId: 42, kind: 'photo-action' },
+          })
+        },
       },
       {
-        label: 'With buttons',
-        run: () =>
-          send({ title: 'Ann', body: 'Are you coming?', actions: 'message', link: '/push' }),
+        label: 'Photo only',
+        run: async () => {
+          await ensureShowcaseSetup()
+          return send({
+            title: 'New Photo',
+            body: 'Sent via push with /notification.png',
+            channel: 'alerts',
+            image: '/notification.png',
+            link: '/notifications',
+            data: { kind: 'photo' },
+          })
+        },
       },
-      { label: 'Silent', run: () => send({ data: { sync: true } }) },
-      { label: 'Now, while open', run: () => send({ title: 'Hello', body: 'The app is open' }, 0) },
+      {
+        label: 'Popup with buttons',
+        run: async () => {
+          await ensureShowcaseSetup()
+          return send({
+            title: 'Ann',
+            body: 'Are you coming?',
+            channel: 'alerts',
+            actions: 'message',
+            link: '/push',
+            data: { orderId: 42 },
+          })
+        },
+      },
+      {
+        label: 'Grouped thread (2)',
+        run: async () => {
+          await ensureShowcaseSetup()
+          await send(
+            {
+              title: 'Ann',
+              body: 'Hey, are you free?',
+              channel: 'alerts',
+              group: 'chat-ann',
+              actions: 'message',
+              link: '/push',
+            },
+            3,
+          )
+          return send(
+            {
+              title: 'Ann',
+              body: 'Meeting starts in 10 minutes!',
+              channel: 'alerts',
+              group: 'chat-ann',
+              actions: 'message',
+              link: '/push',
+            },
+            5,
+          )
+        },
+      },
+      {
+        label: 'Order shipped (replace by id)',
+        run: async () => {
+          await ensureShowcaseSetup()
+          return send({
+            id: 'order-5',
+            title: 'Order shipped',
+            body: 'Arriving Tuesday (tap opens /storage)',
+            link: '/storage',
+            data: { orderId: 5 },
+            channel: 'alerts',
+          })
+        },
+      },
+      {
+        label: 'Quiet banner (no sound)',
+        run: async () => {
+          await ensureShowcaseSetup()
+          return send({
+            title: 'Quiet update',
+            body: 'Arrived with sound: false',
+            channel: 'alerts',
+            sound: false,
+            link: '/push',
+          })
+        },
+      },
+      { label: 'Silent (data only)', run: () => send({ data: { sync: true } }) },
+      { label: 'Now, while open', run: () => send({ title: 'Hello', body: 'The app is open', channel: 'alerts' }, 0) },
     ],
   },
   {
